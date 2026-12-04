@@ -1,0 +1,45 @@
+[package]
+name = "jaxe"
+description = "Command-line front end: inspect, census, convert, run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+jaxe-core.workspace = true
+jaxe-pe.workspace = true
+jaxe-loader.workspace = true
+jaxe-hle.workspace = true
+jaxe-shader = { workspace = true, features = ["host"] }
+jaxe-game.workspace = true
+jaxe-formats.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+tracing.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+default = ["mimalloc"]
+# mimalloc as the allocator underneath (faster than the Windows heap in the submit hot paths).
+mimalloc = ["jaxe-hle/mimalloc"]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "jaxe-core/diagnostics",
+    "jaxe-hle/diagnostics",
+    "jaxe-loader/diagnostics",
+    "jaxe-shader/diagnostics",
+]
+
+[lints]
+workspace = true

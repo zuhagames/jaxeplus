@@ -1,0 +1,33 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.0
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+   Compiling jaxe-core v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-core)
+   Compiling jaxe-shader v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-shader)
+   Compiling blake3 v1.8.7
+   Compiling libmimalloc-sys v0.1.49
+   Compiling jaxe v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\apps\jaxe)
+   Compiling jaxe-game v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-game)
+   Compiling clap v4.6.9
+   Compiling mimalloc v0.1.52
+   Compiling jaxe-gpu v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-gpu)
+   Compiling jaxe-pipeline v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-pipeline)
+   Compiling jaxe-loader v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-loader)
+warning: methods `all_due` and `census` are never used
+    --> crates\jaxe-gpu\src\descriptor\host.rs:1397:8
+     |
+1334 | impl TextureQueue {
+     | ----------------- methods in this implementation
+...
+1397 |     fn all_due(&self, frame: u64) -> Due {
+     |        ^^^^^^^
+...
+1575 |     fn census(&self, frame: u64) -> [u64; 5] {
+     |        ^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling jaxe-hle v0.1.0 (C:\Users\Martin\Desktop\jaxe-src\crates\jaxe-hle)
+warning: `jaxe-gpu` (lib) generated 1 warning
+    Finished `diag` profile [optimized + debuginfo] target(s) in 8m 20s
